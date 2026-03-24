@@ -1,0 +1,52 @@
+# RandomDrops Configuration
+
+# Seed for drop randomization. Leave empty to use a random seed on every restart.
+# Set a specific number (e.g. 12345) to get consistent drops across restarts.
+seed: ""
+
+# Minimum number of different item types dropped per source
+min-drop-types: 1
+
+# Maximum number of different item types dropped per source
+max-drop-types: 3
+
+# Minimum amount of each item dropped
+min-item-amount: 1
+
+# Maximum amount of each item dropped
+max-item-amount: 5
+
+# Whether to randomize block drops
+randomize-blocks: true
+
+# Whether to randomize mob drops
+randomize-mobs: true
+
+# Whether to randomize player death drops (items dropped when player dies)
+randomize-player-drops: false
+
+# Chance (0.0 - 1.0) that a block/mob drops anything at all
+drop-chance: 1.0
+
+# Whether rare items (beacons, nether stars, command blocks, etc.) can appear in drops
+allow-rare-items: false
+
+# List of materials to EXCLUDE from the random drop pool
+# Use Minecraft material names (e.g. DIRT, STONE, DIAMOND)
+excluded-materials:
+  - AIR
+  - CAVE_AIR
+  - VOID_AIR
+  - BARRIER
+  - STRUCTURE_BLOCK
+  - STRUCTURE_VOID
+  - COMMAND_BLOCK
+  - CHAIN_COMMAND_BLOCK
+  - REPEATING_COMMAND_BLOCK
+  - JIGSAW
+  - LIGHT
+  - DEBUG_STICK
+  - KNOWLEDGE_BOOK
+
+# Log randomization events to console (useful for debugging)
+debug: false
