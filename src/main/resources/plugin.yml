@@ -11,6 +11,10 @@ commands:
     aliases: [rd]
     usage: /randomdrops <reload|reseed|info>
     permission: randomdrops.admin
+  settrackedplayer:
+    description: Track a player's coordinates and broadcast them every 2 minutes
+    usage: /settrackedplayer <world> <player>
+    permission: randomdrops.admin
 
 permissions:
   randomdrops.admin:

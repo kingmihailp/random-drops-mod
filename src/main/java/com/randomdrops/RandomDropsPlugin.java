@@ -1,8 +1,10 @@
 package com.randomdrops;
 
+import com.randomdrops.commands.SetTrackedPlayerCommand;
 import com.randomdrops.listeners.BlockDropListener;
 import com.randomdrops.listeners.MobDropListener;
 import com.randomdrops.managers.DropManager;
+import com.randomdrops.tracker.PlayerTracker;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.Command;
@@ -14,6 +16,7 @@ import java.util.List;
 public class RandomDropsPlugin extends JavaPlugin {
 
     private DropManager dropManager;
+    private PlayerTracker playerTracker;
 
     @Override
     public void onEnable() {
@@ -22,14 +25,21 @@ public class RandomDropsPlugin extends JavaPlugin {
         dropManager = new DropManager(this);
         dropManager.initialize();
 
+        playerTracker = new PlayerTracker(this);
+
         getServer().getPluginManager().registerEvents(new BlockDropListener(this), this);
         getServer().getPluginManager().registerEvents(new MobDropListener(this), this);
+
+        SetTrackedPlayerCommand trackedCmd = new SetTrackedPlayerCommand(playerTracker);
+        getCommand("settrackedplayer").setExecutor(trackedCmd);
+        getCommand("settrackedplayer").setTabCompleter(trackedCmd);
 
         getLogger().info("RandomDrops enabled! All mob and block drops are now randomized.");
     }
 
     @Override
     public void onDisable() {
+        if (playerTracker != null) playerTracker.stopAll();
         getLogger().info("RandomDrops disabled.");
     }
 
